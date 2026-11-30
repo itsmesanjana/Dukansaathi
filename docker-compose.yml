@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: dukaansaathi-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DUKAANSAATHI_DB_PATH=/data/dukaansaathi.db
+    volumes:
+      - dukaansaathi_data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: dukaansaathi-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  dukaansaathi_data:
