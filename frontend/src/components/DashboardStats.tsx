@@ -47,7 +47,7 @@ export const DashboardStats: React.FC<DashboardStatsProps> = ({
           </span>
         </div>
         <div className="mt-3">
-          <p className="text-3xl font-extrabold tracking-tight">
+          <p className="text-3xl font-extrabold tracking-tight tabular-nums">
             ₹{totalOutstanding.toLocaleString("en-IN")}
           </p>
           <p className="text-xs text-forest-100/80 mt-1">

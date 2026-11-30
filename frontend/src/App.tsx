@@ -169,6 +169,9 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2">
+            <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-forest-50 text-forest-800 border border-forest-100">
+              Speak → Confirm → Save
+            </span>
             <span className="hidden sm:inline-flex items-center text-[11px] font-semibold px-2.5 py-1 rounded-full bg-ivory-200 text-charcoal-700">
               Demo Data Pre-loaded
             </span>

@@ -429,18 +429,23 @@ export const VoiceAssistantCard: React.FC<VoiceAssistantCardProps> = ({
             )}
           </div>
         ) : (
-          <p className="mt-4 text-xs sm:text-sm text-charcoal-500 text-center">
-            {speechSupported ? (
-              <>
-                Try saying:{" "}
-                <span className="font-medium text-charcoal-700">
-                  &ldquo;{activeLang.hint}&rdquo;
-                </span>
-              </>
-            ) : (
-              "Browser speech recognition unavailable — type your command below to test."
-            )}
-          </p>
+          <div className="mt-3.5 text-center space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-forest-700">
+              {speechSupported ? "Tap Mic to Speak" : "Type Command Below"}
+            </p>
+            <p className="text-xs sm:text-sm text-charcoal-500">
+              {speechSupported ? (
+                <>
+                  Try saying:{" "}
+                  <span className="font-medium text-charcoal-700">
+                    &ldquo;{activeLang.hint}&rdquo;
+                  </span>
+                </>
+              ) : (
+                "Browser speech recognition unavailable — type your command below to test."
+              )}
+            </p>
+          </div>
         )}
 
         {/* Editable Transcript / Manual Fallback Input */}
@@ -468,10 +473,10 @@ export const VoiceAssistantCard: React.FC<VoiceAssistantCardProps> = ({
 
         {/* Quick-try Sample Chips */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 max-w-2xl">
-          <span className="text-[11px] font-medium text-charcoal-500 mr-1">
-            Quick test:
+          <span className="text-[11px] font-semibold text-charcoal-500 mr-1">
+            1-Tap Demo:
           </span>
-          {SAMPLE_COMMANDS.map((cmd) => (
+          {SAMPLE_COMMANDS.map((cmd, idx) => (
             <button
               key={cmd}
               type="button"
@@ -479,7 +484,11 @@ export const VoiceAssistantCard: React.FC<VoiceAssistantCardProps> = ({
                 setTranscript(cmd);
                 processCommandText(cmd);
               }}
-              className="text-xs px-2.5 py-1 rounded-full bg-white border border-ivory-300 text-charcoal-700 hover:border-forest-600 hover:text-forest-800 transition-colors"
+              className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+                idx === 0
+                  ? "bg-forest-50 border-forest-600/30 text-forest-800 font-semibold hover:bg-forest-100"
+                  : "bg-white border-ivory-300 text-charcoal-700 hover:border-forest-600 hover:text-forest-800"
+              }`}
             >
               {cmd}
             </button>
